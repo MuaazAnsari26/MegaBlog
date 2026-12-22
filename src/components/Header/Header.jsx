@@ -2,7 +2,6 @@ import React from 'react'
 import {Container,Logo,LogoutBtn} from '../index.js'
 import {Link} from 'react-router-dom'
 import {useSelector} from 'react-redux'
-import {selectUser} from '../../store/authSlice.js'
 import {useNavigate} from 'react-router-dom'//
 
 function Header() {
