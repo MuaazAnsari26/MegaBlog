@@ -5,6 +5,11 @@ import LogoutBtn from './Header/LogoutBtn';
 import Logo from './Logo';
 import Button from './Button';
 import RTE from './RTE';
+import Signup from './Signup';
+import  Login  from './Login';
+import PostCard from './PostCard'
+import PostForm from "./post-form/PostForm"
+
 export {
     Header,
     Footer,
@@ -12,5 +17,9 @@ export {
     LogoutBtn,
     Logo,
     Button,
-    RTE
+    RTE,
+    Signup,
+    Login,
+    PostCard,
+    PostForm
 }
