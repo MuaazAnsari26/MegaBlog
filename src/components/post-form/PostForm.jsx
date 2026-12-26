@@ -19,14 +19,16 @@ function PostForm({post}) {
            })
 
     const navigate = useNavigate();
-    const userData = useSelector(state=> state.userData);
+    const userData = useSelector((state)=> state.auth.userData);
 
     const submit = async (data) =>{
               if(post){
                  const file = data.image[0] ? await appwriteService.
                                               uploadFile(data.image[0]):null
+                  console.log("post is there")
                 if(file){
                     await appwriteService.deleteFile(post.featuredImage)
+                    console.log("Delete Prev file Code")
                 }
 
                 const dbPost = await appwriteService.updatePost(post.$id,{
@@ -45,13 +47,21 @@ function PostForm({post}) {
                   (data.image[0]):null
                   
                   if(file){
+                      console.log(file)//**************/
+                      console.log("file is uploaded")/***************/
                       const fileId = file.$id;
-                      data.featuredImage = fileId;
+                      data.featuredimage = fileId;
+                      console.log(userData)/*********/
+                      console.log(data)
                       const dbPost = await appwriteService.createPost({
                             ...data,
-                            userId:userData.$id,
+                            //featuredimage:fileId,
+                            userid:userData.$id,
                         })
                       if(dbPost){
+                            console.log("Post is Saved in databases")
+                            console.log(dbPost)
+
                             navigate(`/post/${dbPost.$id}`);
                         }
                   }
@@ -61,9 +71,9 @@ function PostForm({post}) {
             if(value && typeof value === 'string'){
                 return value.trim()
                             .toLowerCase()
-                            .replace(/^[a-zA-Z0-9\d\s]+/g,'-')
+                            .replace(/[^a-z A-Z 0-9\d\s]+/g,'-')
                             .replace(/\s/g,'-')
-              return '';
+                return '';
             }
         },[])
 
@@ -128,7 +138,7 @@ function PostForm({post}) {
                   {...register("status", { required: true })}
                 />
 
-                <Button type="submit" bgColor={post ? "bg-green-500" : undefined} className="w-full">
+                <Button type="submit" bgcolor={post ? "bg-green-500" : undefined} className="w-full hover:bg-blue-800" >
                     {post ? "Update" : "Submit"}
                 </Button>
             </div>

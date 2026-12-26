@@ -3,7 +3,7 @@ import {data, Link,useNavigate} from 'react-router-dom'
 import {login as authLogin} from '../store/authSlice'
 import {Button,Input,Logo} from './index'
 import { useDispatch } from 'react-redux'
-import authservice, { authservice as authService } from '../appwrite/auth'
+import authservice from '../appwrite/auth'
 import { useForm } from 'react-hook-form'
 
 
@@ -11,14 +11,15 @@ function Login() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { register , handleSubmit } = useForm();//it is syntax of react-hook-form
-  const {error, setError} = useState("");
+  const [error, setError] = useState("");
   
   const login = async(data) =>{
                   setError("");
                   try {
-                    const session = await authService.login(data)
+                    const session = await authservice.login(data)
                     if(session){
                       const userData = await authservice.getCurrentUser();
+                      console.log("console.log from Login.jsx UserData:",userData)
                       if(userData) dispatch(authLogin(userData))//store userData using slice(redux)
                       navigate("/") 
 
@@ -83,7 +84,7 @@ function Login() {
 
                     <Button
                       type="submit"
-                      className="w-full"
+                      className="w-full hover:bg-blue-800"
                       >Sign in</Button>
 
                 </div>

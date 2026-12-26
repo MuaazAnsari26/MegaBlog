@@ -20,11 +20,21 @@ export class AuthService {
   //ka change krdenge unko .create(user_unique_id,email,password) chahiye
   async createAccount({email, password, name}) {
       try {
-          const userAccount = await this.account.create(ID.unique(), email, password,name);
+          // const userAccount = await this.account.create(ID.unique(), email, password,name);
+          const userAccount = await this.account.create({
+                            userId: ID.unique(),
+                            email: email,
+                            password: password,
+                            name: name
+                        });
           if (userAccount) {
               //agr userAccount ban gaya to login krwa do
               //return userAccount;
-              const session = await this.account.createEmailPasswordSession(email, password);
+              //const session = await this.account.createEmailPasswordSession(email, password);
+              const session = await this.account.createEmailPasswordSession({
+                                  email:email,
+                                  password:password
+                              })
               return session;
           }
 
@@ -38,7 +48,7 @@ export class AuthService {
 
   async login({email, password}) {
       try {
-          const session = await this.account.createEmailPasswordSession(email, password);
+          const session = await this.account.createEmailPasswordSession({email, password});
           return session;
       } catch (error) {
           throw error;

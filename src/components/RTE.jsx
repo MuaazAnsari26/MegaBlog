@@ -21,6 +21,7 @@ function RTE({name,control,label,defaultValue = ""}) {
 
               <Editor
                 initialValue={defaultValue}
+                apiKey='ygc8cwqltp12lz2garnlmmupomwadiqwfvxd55uwow6n5xqi'
                 init={{
                   initialValue: defaultValue,
                   height: 500,
